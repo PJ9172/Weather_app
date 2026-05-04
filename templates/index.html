@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="weather-panel" aria-label="Weather lookup">
+            <div class="brand-row">
+                <div class="brand-mark" aria-hidden="true">
+                    <span></span>
+                </div>
+                <div>
+                    <p class="eyebrow">Live forecast</p>
+                    <h1>Weather Studio</h1>
+                </div>
+            </div>
+
+            <form class="search-form" id="weather-form">
+                <label for="city-input">City</label>
+                <div class="search-row">
+                    <input id="city-input" name="city" type="search" value="Mumbai" autocomplete="address-level2" placeholder="Search any city" required>
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+
+            <div class="status" id="status" role="status">Ready to check the sky.</div>
+
+            <section class="current-weather" id="weather-card" hidden>
+                <div class="hero-weather">
+                    <div>
+                        <p class="condition" id="condition">Clear</p>
+                        <h2 id="city-name">Mumbai</h2>
+                        <p class="description" id="description">Clear sky</p>
+                    </div>
+                    <div class="temperature">
+                        <span id="temperature">--</span><sup>&deg;C</sup>
+                    </div>
+                </div>
+
+                <div class="sky-visual" id="sky-visual" aria-hidden="true">
+                    <div class="sun"></div>
+                    <div class="cloud cloud-one"></div>
+                    <div class="cloud cloud-two"></div>
+                    <div class="rain rain-one"></div>
+                    <div class="rain rain-two"></div>
+                </div>
+
+                <div class="metrics">
+                    <article>
+                        <span>Feels like</span>
+                        <strong id="feels-like">--&deg;C</strong>
+                    </article>
+                    <article>
+                        <span>Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </article>
+                    <article>
+                        <span>Wind</span>
+                        <strong id="wind">-- m/s</strong>
+                    </article>
+                    <article>
+                        <span>Pressure</span>
+                        <strong id="pressure">-- hPa</strong>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <aside class="insight-panel" aria-label="Weather service details">
+            <div class="glass-strip"></div>
+            <p class="eyebrow">Backend</p>
+            <h2>Powered by Flask API</h2>
+            <p>The interface calls your existing endpoint and turns the JSON response into a focused weather dashboard.</p>
+            <div class="endpoint">
+                <span>GET</span>
+                <code>/get_weather/&lt;city&gt;</code>
+            </div>
+            <div class="mini-grid">
+                <div>
+                    <span>Units</span>
+                    <strong>Metric</strong>
+                </div>
+                <div>
+                    <span>Source</span>
+                    <strong>OpenWeather</strong>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
