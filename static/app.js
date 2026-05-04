@@ -29,19 +29,16 @@ function titleCase(value) {
 }
 
 function renderWeather(data) {
-    const weather = data.weather?.[0] || {};
-    const main = data.main || {};
-    const wind = data.wind || {};
-    const condition = (weather.main || "Weather").toLowerCase();
+    const condition = (data.condition || "Weather").toLowerCase();
 
-    fields.city.textContent = [data.name, data.sys?.country].filter(Boolean).join(", ") || "Unknown city";
-    fields.condition.textContent = weather.main || "Weather";
-    fields.description.textContent = titleCase(weather.description || "Current conditions");
-    fields.temperature.textContent = Math.round(main.temp ?? 0);
-    fields.feelsLike.innerHTML = `${Math.round(main.feels_like ?? 0)}&deg;C`;
-    fields.humidity.textContent = `${main.humidity ?? "--"}%`;
-    fields.wind.textContent = `${wind.speed ?? "--"} m/s`;
-    fields.pressure.textContent = `${main.pressure ?? "--"} hPa`;
+    fields.city.textContent = [data.city, data.country].filter(Boolean).join(", ") || "Unknown city";
+    fields.condition.textContent = data.condition || "Weather";
+    fields.description.textContent = titleCase(data.description || "Current conditions");
+    fields.temperature.textContent = data.temperature ?? "--";
+    fields.feelsLike.innerHTML = `${data.feels_like ?? "--"}&deg;C`;
+    fields.humidity.textContent = `${data.humidity ?? "--"}%`;
+    fields.wind.textContent = `${data.wind ?? "--"} m/s`;
+    fields.pressure.textContent = `${data.pressure ?? "--"} hPa`;
 
     document.body.dataset.weather = condition;
     card.hidden = false;
